@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: chroma-server
+    restart: unless-stopped
+    ports:
+      - "8000:8000"  # 主机端口:容器端口
+    volumes:
+      - /home/ll/workspace/llm/chroma-data:/data  # 持久化数据存储
+    environment:
+      - CHROMA_SERVER_AUTH_PROVIDER=none  # 禁用认证（生产环境建议启用）
+      # - CHROMA_SERVER_AUTH_CREDENTIALS=your-password  # 启用认证时设置密码
+    networks:
+      - chroma-net
+
+networks:
+  chroma-net:
+    driver: bridge
